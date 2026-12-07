@@ -4,7 +4,7 @@ A pure frontend single-page application for managing GitHub Pages blog posts (Je
 
 No backend server required — all code runs in the browser, and configuration is stored in `localStorage`.
 
-[Gitpages Posts Editor](https://winfirm.top/gitpages-posts-editor/)
+[Gitpages Writer](https://winfirm.top/gitpages-writer/)
 
 [README 中文版本](./README-zh.md)       
 
