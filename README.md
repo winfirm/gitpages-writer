@@ -1,4 +1,4 @@
-# GitPages Posts Editor
+# GitPages Writer
 
 A pure frontend single-page application for managing GitHub Pages blog posts (Jekyll `_posts`) via the GitHub API.
 

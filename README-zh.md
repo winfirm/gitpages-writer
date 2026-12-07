@@ -1,4 +1,4 @@
-# GitPages Posts Editor
+# GitPages Writer
 
 一个纯前端单页应用，通过 GitHub API 管理 GitHub Pages 博客（Jekyll `_posts`）。
 

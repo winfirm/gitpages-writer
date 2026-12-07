@@ -6,6 +6,7 @@ class App {
     this.aiAssistant = new AIAssistant();
 
     this.currentArticle = null;
+    this.homepageUrl = '';
 
     this.init();
   }
@@ -57,6 +58,13 @@ class App {
     if (settingsBtn) {
       settingsBtn.addEventListener('click', () => {
         this.showSettings();
+      });
+    }
+
+    const homepageBtn = document.getElementById('btn-homepage');
+    if (homepageBtn) {
+      homepageBtn.addEventListener('click', () => {
+        this.openHomepage();
       });
     }
 
@@ -356,6 +364,8 @@ class App {
   loadSettingsToForm() {
     const settings = JSON.parse(localStorage.getItem('blogManagerSettings') || '{}');
 
+    document.getElementById('homepage-url').value = settings.homepage || '';
+
     document.getElementById('github-owner').value = settings.github?.owner || '';
     document.getElementById('github-repo').value = settings.github?.repo || '';
     document.getElementById('github-token').value = settings.github?.token || '';
@@ -367,6 +377,7 @@ class App {
 
   saveSettings() {
     const settings = {
+      homepage: document.getElementById('homepage-url').value.trim(),
       github: {
         owner: document.getElementById('github-owner').value,
         repo: document.getElementById('github-repo').value,
@@ -388,6 +399,8 @@ class App {
   }
 
   applySettings(settings) {
+    this.homepageUrl = this.normalizeHomepageUrl(settings.homepage);
+
     if (settings.github) {
       this.fileManager.setGithubConfig(settings.github);
     }
@@ -402,6 +415,26 @@ class App {
     if (settings.github?.token && settings.github?.owner && settings.github?.repo) {
       this.loadGithubFiles();
     }
+  }
+
+  normalizeHomepageUrl(url) {
+    const trimmed = (url || '').trim();
+    if (!trimmed) return '';
+    return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+  }
+
+  openHomepage() {
+    const url = this.homepageUrl || this.normalizeHomepageUrl(
+      JSON.parse(localStorage.getItem('blogManagerSettings') || '{}').homepage
+    );
+
+    if (!url) {
+      Utils.showToast('Please set the Home Page URL in Settings', 'warning');
+      this.showSettings();
+      return;
+    }
+
+    window.open(url, '_blank', 'noopener,noreferrer');
   }
 
   async loadGithubFiles() {
